@@ -1,6 +1,160 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-             android:layout_width="match_parent"
-             android:layout_height="match_parent">
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_dark">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="18dp">
+
+        <!-- Tarjeta principal animable por el sensor acelerómetro -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cardSensorResultado"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            app:cardBackgroundColor="@color/card_dark"
+            app:cardCornerRadius="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/tvDetTitulo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Nombre del Juego"
+                    android:textColor="@color/text_primary"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvDetInfo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Detalles"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="13sp" />
+
+                <RatingBar
+                    android:id="@+id/rbDetEstrellas"
+                    style="?android:attr/ratingBarStyleSmall"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:isIndicator="true"
+                    android:numStars="5"
+                    android:progressTint="@color/accent_amber" />
+
+                <TextView
+                    android:id="@+id/tvDetSensor"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_input_gamer"
+                    android:text="Sensor activo: Agita el teléfono para sortear un juego al azar."
+                    android:textColor="@color/accent_cyan"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Sección GPS y Mapa interactivo -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Ubicación GPS y Zona de Intercambio:"
+            android:textColor="@color/text_primary"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvDetCoordenadas"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:text="Obteniendo latitud y longitud..."
+            android:textColor="@color/accent_green"
+            android:textSize="12sp" />
+
+        <org.osmdroid.views.MapView
+            android:id="@+id/mapViewTienda"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Los 5 Intents implícitos -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:text="Acciones Externas (Intents Implícitos):"
+            android:textColor="@color/text_primary"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnDetCompartir"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:layout_marginBottom="8dp"
+            android:backgroundTint="@color/accent_purple"
+            android:text="1. Compartir Ficha (ACTION_SEND)"
+            android:textColor="@color/white" />
+
+        <Button
+            android:id="@+id/btnDetYoutube"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:layout_marginBottom="8dp"
+            android:backgroundTint="@color/accent_red"
+            android:text="2. Ver Tráiler en YouTube (ACTION_VIEW)"
+            android:textColor="@color/white" />
+
+        <Button
+            android:id="@+id/btnDetMapa"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:layout_marginBottom="8dp"
+            android:backgroundTint="@color/accent_cyan"
+            android:text="3. Buscar Tiendas Cercanas (geo:)"
+            android:textColor="@color/bg_dark"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnDetLlamar"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:layout_marginBottom="8dp"
+            android:backgroundTint="@color/accent_green"
+            android:text="4. Llamar a Tienda Gamer (ACTION_DIAL)"
+            android:textColor="@color/bg_dark"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnDetCorreo"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:layout_marginBottom="14dp"
+            android:backgroundTint="@color/accent_amber"
+            android:text="5. Enviar Respaldo por Correo (ACTION_SENDTO)"
+            android:textColor="@color/bg_dark"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnDetVolver"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:backgroundTint="@color/input_bg"
+            android:text="Volver al Inventario"
+            android:textColor="@color/text_primary" />
+
+    </LinearLayout>
+</ScrollView>

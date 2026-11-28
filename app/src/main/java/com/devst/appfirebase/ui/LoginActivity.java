@@ -13,22 +13,21 @@ import com.devst.appfirebase.R;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
-// Pantalla de acceso que gestiona el registro e inicio de sesión con Firebase Authentication
+// Pantalla 1: Autenticación y creación de cuentas mediante Firebase Authentication
 public class LoginActivity extends AppCompatActivity {
 
     private EditText etEmail, etPassword;
     private Button btnLogin, btnRegister;
-    private FirebaseAuth mAuth; // Herramienta principal de Firebase para autenticación
+    private FirebaseAuth mAuth;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
 
-        // Inicializa la conexión con Firebase Authentication
         mAuth = FirebaseAuth.getInstance();
 
-        // Persistencia de sesión: si el usuario ya inició sesión antes, entra directo a la app
+        // Si ya había una sesión abierta, entramos directo al inventario
         FirebaseUser currentUser = mAuth.getCurrentUser();
         if (currentUser != null) {
             irAMainActivity();
@@ -44,7 +43,7 @@ public class LoginActivity extends AppCompatActivity {
         btnRegister.setOnClickListener(v -> registrarUsuario());
     }
 
-    // Valida los datos antes de enviarlos a Firebase (campos vacíos, formato de correo y largo mínimo)
+    // Valida formato de correo y largo mínimo de contraseña antes de llamar a Firebase
     private boolean validarCredenciales(String email, String password) {
         if (email.isEmpty() || password.isEmpty()) {
             Toast.makeText(this, "Completa correo y contraseña", Toast.LENGTH_SHORT).show();
@@ -61,11 +60,9 @@ public class LoginActivity extends AppCompatActivity {
         return true;
     }
 
-    // Verifica el correo y contraseña contra las cuentas guardadas en Firebase Auth
     private void iniciarSesion() {
         String email = etEmail.getText().toString().trim();
         String password = etPassword.getText().toString().trim();
-
         if (!validarCredenciales(email, password)) return;
 
         mAuth.signInWithEmailAndPassword(email, password)
@@ -74,16 +71,14 @@ public class LoginActivity extends AppCompatActivity {
                         Toast.makeText(this, "Bienvenido: " + email, Toast.LENGTH_SHORT).show();
                         irAMainActivity();
                     } else {
-                        Toast.makeText(this, "Error al iniciar sesión: Verifica tus credenciales", Toast.LENGTH_LONG).show();
+                        Toast.makeText(this, "Credenciales incorrectas o sin conexión", Toast.LENGTH_LONG).show();
                     }
                 });
     }
 
-    // Crea un usuario nuevo en Firebase Auth (encriptando la contraseña automáticamente)
     private void registrarUsuario() {
         String email = etEmail.getText().toString().trim();
         String password = etPassword.getText().toString().trim();
-
         if (!validarCredenciales(email, password)) return;
 
         mAuth.createUserWithEmailAndPassword(email, password)
@@ -92,12 +87,13 @@ public class LoginActivity extends AppCompatActivity {
                         Toast.makeText(this, "Cuenta creada exitosamente", Toast.LENGTH_SHORT).show();
                         irAMainActivity();
                     } else {
-                        Toast.makeText(this, "Error al registrar: " + task.getException().getMessage(), Toast.LENGTH_LONG).show();
+                        String error = task.getException() != null ? task.getException().getMessage() : "Error";
+                        Toast.makeText(this, "Error al registrar: " + error, Toast.LENGTH_LONG).show();
                     }
                 });
     }
 
-    // Abre la pantalla principal y cierra el Login con finish() para no volver atrás con el botón del celular
+    // Intent explícito #1: Navega hacia el inventario principal
     private void irAMainActivity() {
         Intent intent = new Intent(LoginActivity.this, MainActivity.class);
         startActivity(intent);

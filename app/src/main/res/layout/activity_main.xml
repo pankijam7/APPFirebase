@@ -1,151 +1,203 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF">
+    android:background="@color/bg_dark"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    android:padding="16dp">
 
+    <!-- Barra superior con correo y botón cerrar sesión -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:layout_marginBottom="12dp">
+
+        <ImageView
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@drawable/ic_gamepad"
+            android:layout_marginEnd="8dp"
+            android:contentDescription="Icono" />
+
+        <TextView
+            android:id="@+id/tvUsuarioActual"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="usuario@correo.com"
+            android:textColor="@color/text_primary"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnLogout"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:backgroundTint="@color/accent_red"
+            android:text="Salir"
+            android:textColor="@color/white"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- TableLayout obligatorio: Resumen estadístico de la colección -->
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        app:cardBackgroundColor="@color/card_dark"
+        app:cardCornerRadius="12dp">
+
+        <TableLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="12dp"
+            android:stretchColumns="*">
+
+            <TableRow>
+                <TextView
+                    android:gravity="center"
+                    android:text="TOTAL JUEGOS"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:gravity="center"
+                    android:text="COLECCIONISTA"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:gravity="center"
+                    android:text="PROMEDIO"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </TableRow>
+
+            <TableRow android:layout_marginTop="4dp">
+                <TextView
+                    android:id="@+id/tvStatTotal"
+                    android:gravity="center"
+                    android:text="0"
+                    android:textColor="@color/accent_cyan"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvStatColeccionista"
+                    android:gravity="center"
+                    android:text="0"
+                    android:textColor="@color/accent_amber"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvStatPromedio"
+                    android:gravity="center"
+                    android:text="0.0 ★"
+                    android:textColor="@color/accent_green"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+            </TableRow>
+        </TableLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- Sección de Thread asíncrono + ProgressBar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_card_gamer"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:padding="10dp"
+        android:layout_marginBottom="12dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
             android:gravity="center_vertical"
-            android:layout_marginBottom="12dp">
+            android:orientation="horizontal">
 
             <TextView
-                android:id="@+id/tvUsuarioActual"
+                android:id="@+id/tvSyncEstado"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Usuario conectado"
-                android:textSize="13sp"
-                android:textStyle="bold"
-                android:textColor="#37474F" />
+                android:text="Nube Firestore conectada"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp" />
 
             <Button
-                android:id="@+id/btnLogout"
+                android:id="@+id/btnSyncThread"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Cerrar Sesión"
-                android:textSize="12sp"
-                android:backgroundTint="#546E7A" />
+                android:layout_height="38dp"
+                android:backgroundTint="@color/input_bg"
+                android:text="Auditar (Thread)"
+                android:textColor="@color/accent_cyan"
+                android:textSize="11sp" />
         </LinearLayout>
 
-        <TextView
+        <ProgressBar
+            android:id="@+id/pbSync"
+            style="?android:attr/progressBarStyleHorizontal"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Inventario de Videojuegos (Firestore)"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:gravity="center"
-            android:textColor="#1A237E"
-            android:layout_marginBottom="16dp" />
-
-        <EditText
-            android:id="@+id/etId"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="ID / Código del Juego (Ej: JUEGO-01)"
-            android:minHeight="48dp"
-            android:layout_marginBottom="8dp" />
-
-        <EditText
-            android:id="@+id/etTitulo"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Título del Videojuego (Ej: God of War)"
-            android:minHeight="48dp"
-            android:layout_marginBottom="8dp" />
-
-        <EditText
-            android:id="@+id/etPlataforma"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Plataforma (Ej: PC / Xbox / Switch)"
-            android:minHeight="48dp"
-            android:layout_marginBottom="8dp" />
-
-        <EditText
-            android:id="@+id/etGenero"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Género (Ej: Acción / Aventura)"
-            android:minHeight="48dp"
-            android:layout_marginBottom="16dp" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginBottom="8dp">
-
-            <Button
-                android:id="@+id/btnSave"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Guardar"
-                android:backgroundTint="#673AB7"
-                android:layout_marginEnd="6dp" />
-
-            <Button
-                android:id="@+id/btnSearch"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Buscar"
-                android:backgroundTint="#4CAF50"
-                android:layout_marginStart="6dp" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginBottom="16dp">
-
-            <Button
-                android:id="@+id/btnUpdate"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Actualizar"
-                android:backgroundTint="#FF9800"
-                android:layout_marginEnd="6dp" />
-
-            <Button
-                android:id="@+id/btnDelete"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Eliminar"
-                android:backgroundTint="#F44336"
-                android:layout_marginStart="6dp" />
-        </LinearLayout>
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Mis Videojuegos Registrados:"
-            android:textStyle="bold"
-            android:textSize="16sp"
-            android:textColor="#1A237E"
-            android:layout_marginBottom="8dp" />
-
-        <TextView
-            android:id="@+id/tvListaJuegos"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="#F5F7FA"
-            android:padding="12dp"
-            android:text="Sin registros aún."
-            android:textSize="14sp"
-            android:textColor="#263238" />
-
+            android:layout_height="8dp"
+            android:layout_marginTop="6dp"
+            android:max="100"
+            android:progress="100"
+            android:progressTint="@color/accent_cyan" />
     </LinearLayout>
-</ScrollView>
+
+    <!-- Botones principales de navegación -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="12dp">
+
+        <Button
+            android:id="@+id/btnNuevoJuego"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="6dp"
+            android:backgroundTint="@color/accent_purple"
+            android:text="+ Nuevo Juego"
+            android:textColor="@color/white"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnIrWishlist"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:backgroundTint="@color/accent_amber"
+            android:text="Wishlist Offline"
+            android:textColor="@color/bg_dark"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvVacioMain"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:padding="20dp"
+        android:text="Aún no tienes videojuegos en Firestore.\nPresiona '+ Nuevo Juego' para agregar el primero."
+        android:textColor="@color/text_secondary"
+        android:visibility="gone" />
+
+    <!-- Listado moderno con RecyclerView -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvVideojuegos"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+</LinearLayout>
