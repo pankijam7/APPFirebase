@@ -1,0 +1,4 @@
+package com.devst.appfirebase.ui;
+
+public class VideojuegoAdapter {
+}

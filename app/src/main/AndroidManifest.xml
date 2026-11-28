@@ -2,7 +2,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Permisos necesarios para Firebase, descarga de mapas y coordenadas GPS -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
     <application
         android:allowBackup="true"
@@ -15,6 +19,7 @@
         android:theme="@style/Theme.AppFirebase"
         tools:targetApi="31">
 
+        <!-- 1. Pantalla de acceso y registro con Firebase Auth -->
         <activity
             android:name=".ui.LoginActivity"
             android:exported="true">
@@ -24,8 +29,24 @@
             </intent-filter>
         </activity>
 
+        <!-- 2. Pantalla principal con inventario en Firestore, tabla resumen y Thread -->
         <activity
             android:name=".ui.MainActivity"
+            android:exported="false" />
+
+        <!-- 3. Pantalla de formulario para crear o editar videojuegos -->
+        <activity
+            android:name=".ui.FormularioJuegoActivity"
+            android:exported="false" />
+
+        <!-- 4. Pantalla de ficha técnica con sensor acelerómetro, audio, GPS, mapa e Intents -->
+        <activity
+            android:name=".ui.DetalleJuegoActivity"
+            android:exported="false" />
+
+        <!-- 5. Pantalla de lista de deseos sin conexión respaldada por SQLite -->
+        <activity
+            android:name=".ui.WishlistLocalActivity"
             android:exported="false" />
 
     </application>
